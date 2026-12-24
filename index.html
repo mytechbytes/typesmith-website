@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeSmith Studio: design documents and reports with Typst</title>
+  <meta name="description" content="A desktop document and report designer. Write like a word processor and keep a plain .typ file.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="28" height="28">TypeSmith</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Write like a word processor.<br>Design like a report tool.</h1>
+      <p>TypeSmith Studio is a desktop designer for documents and reports. You edit on the page, and your work stays an ordinary Typst file.</p>
+      <p><a class="button" href="#download">Download</a> <a class="button secondary" href="#features">See the features</a></p>
+      <img class="shot" src="studio.jpg" width="1100" height="820" alt="TypeSmith Studio showing a sample GST invoice, with the ribbon above and the properties panel beside the page">
+    </section>
+
+    <section class="points">
+      <article><h3>Your file, not ours</h3><p>The .typ text is the document. Nothing printable lives only in the app.</p></article>
+      <article><h3>What you see prints</h3><p>The page on screen and the exported PDF come from the same layout.</p></article>
+      <article><h3>No Typst needed</h3><p>Everyday editing is done with buttons and panels. Handwritten code is kept.</p></article>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <div class="grid">
+        <article>
+          <h3>Writing</h3>
+          <ul>
+            <li>Design view that edits directly on the page</li>
+            <li>Source view of the same .typ file</li>
+            <li>Fonts, sizes, colours and highlighting</li>
+            <li>Paragraph spacing, alignment and lists</li>
+            <li>Named styles you can create and change</li>
+            <li>Find and replace with case, word and pattern options</li>
+            <li>Undo, redo, several documents in tabs</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Insert and layout</h3>
+          <ul>
+            <li>Pictures with frame styles</li>
+            <li>Shapes, containers, cards, columns and dividers</li>
+            <li>Links, symbols and emoji</li>
+            <li>Badges, checkboxes, progress bars and ratings</li>
+            <li>Headers, footers and page numbers</li>
+            <li>Page setup, page breaks and section breaks</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Tables</h3>
+          <ul>
+            <li>Insert, merge and split cells</li>
+            <li>Rows and columns, sizing and borders</li>
+            <li>Header and footer rows that repeat across pages</li>
+            <li>Spreadsheet-style keys and copy and paste</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Data and reports</h3>
+          <ul>
+            <li>Sample data from a JSON file, with schema checks</li>
+            <li>Fields written as {{name}}</li>
+            <li>Spreadsheet-like formulas and parameters</li>
+            <li>Rupee and date formats</li>
+            <li>Repeating rows, totals and grouping</li>
+            <li>Show or hide by condition, watermarks</li>
+            <li>QR codes and Code 128 barcodes</li>
+            <li>Sample GST invoice</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Packages and templates</h3>
+          <ul>
+            <li>Start from a template</li>
+            <li>Typst Universe packages, cached for offline use</li>
+            <li>Settings forms for templates</li>
+            <li>Custom code alongside visual editing</li>
+          </ul>
+        </article>
+        <article>
+          <h3>References</h3>
+          <ul>
+            <li>Table of contents, lists of figures and tables</li>
+            <li>Footnotes and endnotes</li>
+            <li>Captions, bookmarks and cross-references</li>
+            <li>Citations and bibliography</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Review</h3>
+          <ul>
+            <li>Comments with replies and resolve</li>
+            <li>Tracked changes to accept or reject</li>
+            <li>Clean copy without review data</li>
+            <li>Spelling, grammar and accessibility checks</li>
+            <li>Word counts</li>
+            <li>Viewing mode that cannot change the document</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Views and tools</h3>
+          <ul>
+            <li>Reading view and print preview</li>
+            <li>Pages side by side</li>
+            <li>Rulers, guides, grid and snapping</li>
+            <li>Read aloud</li>
+            <li>Search for any button or menu item</li>
+            <li>Panels you can move, light and dark themes</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Output</h3>
+          <ul>
+            <li>PDF and PDF/A (2b, 3b)</li>
+            <li>PNG, JPEG and SVG pages, or one ZIP</li>
+            <li>Chosen pages or all</li>
+            <li>Print through your PDF viewer</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>Download</h2>
+      <p>Version 0.1.0 is being prepared. The links open the releases page, where installers will appear once published.</p>
+      <div class="grid">
+        <article>
+          <h3>macOS</h3>
+          <p>Apple Silicon · .dmg</p>
+          <p class="note">Available first</p>
+          <a class="button" href="https://github.com/mytechbytes/typesmith-website/releases/latest">Download for macOS</a>
+        </article>
+        <article>
+          <h3>Windows</h3>
+          <p>64-bit · .exe installer</p>
+          <p class="note">Preview, not yet tried</p>
+          <a class="button secondary" href="https://github.com/mytechbytes/typesmith-website/releases/latest">Download for Windows</a>
+        </article>
+        <article>
+          <h3>Linux</h3>
+          <p>.deb · .rpm · AppImage</p>
+          <p class="note">Preview, not yet tried</p>
+          <a class="button secondary" href="https://github.com/mytechbytes/typesmith-website/releases/latest">Download for Linux</a>
+        </article>
+      </div>
+      <p class="note">These builds are not signed by a registered developer. On macOS, open the app once, then allow it under System Settings → Privacy &amp; Security. On Windows, choose More info, then Run anyway.</p>
+    </section>
+
+    <section>
+      <h2>Coming next</h2>
+      <p>TypeSmith Server: a self-hosted service that publishes templates from Studio and renders them on request, including reports filled from your database. Planned, not yet available.</p>
+    </section>
+  </main>
+
+  <footer>TypeSmith · Apache-2.0 licence · Built on Typst</footer>
+</body>
+</html>
