@@ -1,0 +1,7 @@
+// Serves the built site as static files. The name should match the project's
+// name in Cloudflare.
+{
+  "name": "typesmith-website",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./dist" }
+}

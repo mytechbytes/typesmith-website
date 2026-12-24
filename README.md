@@ -20,6 +20,7 @@ key and the inquiry type's key in `src/data/contact.json`, and add the website's
 address to the form's allowed websites in Pratham Desk. Without a key the page
 says the form is being set up.
 
-## Cloudflare Pages
+## Cloudflare
 
-Build command `npm run build`, output directory `dist`.
+Deployed as a Worker with static assets. Production branch `main`, build command
+`npm run build`, deploy command `npx wrangler deploy`.
