@@ -1,0 +1,25 @@
+{
+  "status": "Version 0.1.0 is being prepared. The links open the releases page, where installers will appear once published.",
+  "url": "https://github.com/mytechbytes/typesmith-website/releases/latest",
+  "platforms": [
+    {
+      "name": "macOS",
+      "kind": "Apple Silicon · .dmg",
+      "note": "Available first",
+      "preview": false
+    },
+    {
+      "name": "Windows",
+      "kind": "64-bit · .exe installer",
+      "note": "Preview, not yet tried",
+      "preview": true
+    },
+    {
+      "name": "Linux",
+      "kind": ".deb · .rpm · AppImage",
+      "note": "Preview, not yet tried",
+      "preview": true
+    }
+  ],
+  "unsigned": "These builds are not signed by a registered developer. On macOS, open the app once, then allow it under System Settings → Privacy & Security. On Windows, choose More info, then Run anyway."
+}

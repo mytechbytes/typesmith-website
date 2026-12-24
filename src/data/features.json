@@ -1,0 +1,96 @@
+[
+  {
+    "title": "Your file, not ours</h3><p>The .typ text is the document. Nothing printable lives only in the app.</p></article>\n      <article><h3>What you see prints</h3><p>The page on screen and the exported PDF come from the same layout.</p></article>\n      <article><h3>No Typst needed</h3><p>Everyday editing is done with buttons and panels. Handwritten code is kept.</p></article>\n    </section>\n\n    <section id=\"features\">\n      <h2>Features</h2>\n      <div class=\"grid\">\n        <article>\n          <h3>Writing",
+    "items": [
+      "Design view that edits directly on the page",
+      "Source view of the same .typ file",
+      "Fonts, sizes, colours and highlighting",
+      "Paragraph spacing, alignment and lists",
+      "Named styles you can create and change",
+      "Find and replace with case, word and pattern options",
+      "Undo, redo, several documents in tabs"
+    ]
+  },
+  {
+    "title": "Insert and layout",
+    "items": [
+      "Pictures with frame styles",
+      "Shapes, containers, cards, columns and dividers",
+      "Links, symbols and emoji",
+      "Badges, checkboxes, progress bars and ratings",
+      "Headers, footers and page numbers",
+      "Page setup, page breaks and section breaks"
+    ]
+  },
+  {
+    "title": "Tables",
+    "items": [
+      "Insert, merge and split cells",
+      "Rows and columns, sizing and borders",
+      "Header and footer rows that repeat across pages",
+      "Spreadsheet-style keys and copy and paste"
+    ]
+  },
+  {
+    "title": "Data and reports",
+    "items": [
+      "Sample data from a JSON file, with schema checks",
+      "Fields written as {{name}}",
+      "Spreadsheet-like formulas and parameters",
+      "Rupee and date formats",
+      "Repeating rows, totals and grouping",
+      "Show or hide by condition, watermarks",
+      "QR codes and Code 128 barcodes",
+      "Sample GST invoice"
+    ]
+  },
+  {
+    "title": "Packages and templates",
+    "items": [
+      "Start from a template",
+      "Typst Universe packages, cached for offline use",
+      "Settings forms for templates",
+      "Custom code alongside visual editing"
+    ]
+  },
+  {
+    "title": "References",
+    "items": [
+      "Table of contents, lists of figures and tables",
+      "Footnotes and endnotes",
+      "Captions, bookmarks and cross-references",
+      "Citations and bibliography"
+    ]
+  },
+  {
+    "title": "Review",
+    "items": [
+      "Comments with replies and resolve",
+      "Tracked changes to accept or reject",
+      "Clean copy without review data",
+      "Spelling, grammar and accessibility checks",
+      "Word counts",
+      "Viewing mode that cannot change the document"
+    ]
+  },
+  {
+    "title": "Views and tools",
+    "items": [
+      "Reading view and print preview",
+      "Pages side by side",
+      "Rulers, guides, grid and snapping",
+      "Read aloud",
+      "Search for any button or menu item",
+      "Panels you can move, light and dark themes"
+    ]
+  },
+  {
+    "title": "Output",
+    "items": [
+      "PDF and PDF/A (2b, 3b)",
+      "PNG, JPEG and SVG pages, or one ZIP",
+      "Chosen pages or all",
+      "Print through your PDF viewer"
+    ]
+  }
+]

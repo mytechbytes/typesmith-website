@@ -1,0 +1,51 @@
+{
+  "name": "TypeSmith",
+  "title": "TypeSmith Studio: design documents and reports with Typst",
+  "description": "A desktop document and report designer. Write like a word processor and keep a plain .typ file.",
+  "footer": "TypeSmith · Apache-2.0 licence · Built on Typst",
+  "nav": [
+    {
+      "label": "Features",
+      "href": "/#features"
+    },
+    {
+      "label": "Download",
+      "href": "/#download"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "hero": {
+    "title": [
+      "Write like a word processor.",
+      "Design like a report tool."
+    ],
+    "text": "TypeSmith Studio is a desktop designer for documents and reports. You edit on the page, and your work stays an ordinary Typst file.",
+    "image": {
+      "src": "/studio.jpg",
+      "width": 1100,
+      "height": 820,
+      "alt": "TypeSmith Studio showing a sample GST invoice, with the ribbon above and the properties panel beside the page"
+    }
+  },
+  "highlights": [
+    {
+      "title": "Your file, not ours",
+      "text": "The .typ text is the document. Nothing printable lives only in the app."
+    },
+    {
+      "title": "What you see prints",
+      "text": "The page on screen and the exported PDF come from the same layout."
+    },
+    {
+      "title": "No Typst needed",
+      "text": "Everyday editing is done with buttons and panels. Handwritten code is kept."
+    }
+  ],
+  "next": {
+    "title": "Coming next",
+    "text": "TypeSmith Server: a self-hosted service that publishes templates from Studio and renders them on request, including reports filled from your database. Planned, not yet available."
+  }
+}

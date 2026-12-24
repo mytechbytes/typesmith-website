@@ -1,0 +1,31 @@
+{
+  "title": "Contact us",
+  "text": "Questions, problems or ideas about TypeSmith? Send us a message.",
+  "unavailable": "The contact form is being set up. Please check back soon.",
+  "button": "Send message",
+  "prathamDesk": {
+    "endpoint": "https://prathamdesk.mytechbytes.in",
+    "formKey": "",
+    "type": ""
+  },
+  "fields": [
+    {
+      "name": "name",
+      "label": "Your name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "email",
+      "label": "Your email",
+      "type": "email",
+      "required": true
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "required": true
+    }
+  ]
+}

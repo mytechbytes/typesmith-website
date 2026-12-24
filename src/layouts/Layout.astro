@@ -1,0 +1,28 @@
+---
+import site from '../data/site.json';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.title, description = site.description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/icon.svg" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="28" height="28" />{site.name}</a>
+      <nav>{site.nav.map((link) => <a href={link.href}>{link.label}</a>)}</nav>
+    </header>
+    <main><slot /></main>
+    <footer>{site.footer}</footer>
+  </body>
+</html>

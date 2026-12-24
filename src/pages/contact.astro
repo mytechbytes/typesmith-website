@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import contact from '../data/contact.json';
+const { endpoint, formKey, type } = contact.prathamDesk;
+---
+<Layout title={`${contact.title} · TypeSmith`} description={contact.text}>
+  <section class="contact">
+    <h1>{contact.title}</h1>
+    <p>{contact.text}</p>
+    {formKey ? (
+      <pratham-form form-key={formKey} type={type || undefined}>
+        {contact.fields.map((field) => (
+          <label>
+            {field.label}
+            {field.type === 'textarea'
+              ? <textarea name={field.name} rows="6" maxlength="2000" required={field.required}></textarea>
+              : <input name={field.name} type={field.type} required={field.required} />}
+          </label>
+        ))}
+        <button class="button" type="submit">{contact.button}</button>
+      </pratham-form>
+    ) : (
+      <article><p>{contact.unavailable}</p></article>
+    )}
+  </section>
+  {formKey && <script is:inline src={`${endpoint}/assets/js/embed.js`} async></script>}
+</Layout>

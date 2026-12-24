@@ -32,3 +32,12 @@ article p { margin: 0 0 8px; }
 ul { margin: 0; padding-left: 18px; }
 .note { font-size: 14px; opacity: 0.75; }
 footer { padding: 24px; text-align: center; border-top: 1px solid var(--line); background: var(--canvas); font-size: 14px; }
+
+/* Contact form. The variables colour the reply window of Pratham Desk. */
+:root { --pd-accent: var(--accent); --pd-accent-text: var(--on-accent); --pd-modal-bg: var(--panel); --pd-modal-color: CanvasText; }
+.contact { max-width: 620px; margin: 0 auto; min-height: 60vh; }
+pratham-form { display: grid; gap: 14px; }
+pratham-form label { display: grid; gap: 4px; }
+pratham-form input, pratham-form textarea { font: inherit; color: inherit; width: 100%; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+pratham-form [aria-invalid="true"] { border-color: #c0392b; }
+pratham-form button { justify-self: start; font: inherit; cursor: pointer; }

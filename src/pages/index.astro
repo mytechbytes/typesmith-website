@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import site from '../data/site.json';
+import features from '../data/features.json';
+import downloads from '../data/downloads.json';
+const { hero, highlights, next } = site;
+---
+<Layout>
+  <section class="hero">
+    <h1>{hero.title[0]}<br />{hero.title[1]}</h1>
+    <p>{hero.text}</p>
+    <p><a class="button" href="#download">Download</a> <a class="button secondary" href="#features">See the features</a></p>
+    <img class="shot" src={hero.image.src} width={hero.image.width} height={hero.image.height} alt={hero.image.alt} />
+  </section>
+
+  <section class="points">
+    {highlights.map((point) => <article><h3>{point.title}</h3><p>{point.text}</p></article>)}
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      {features.map((group) => (
+        <article>
+          <h3>{group.title}</h3>
+          <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p>{downloads.status}</p>
+    <div class="grid">
+      {downloads.platforms.map((platform) => (
+        <article>
+          <h3>{platform.name}</h3>
+          <p>{platform.kind}</p>
+          <p class="note">{platform.note}</p>
+          <a class:list={['button', { secondary: platform.preview }]} href={downloads.url}>Download for {platform.name}</a>
+        </article>
+      ))}
+    </div>
+    <p class="note">{downloads.unsigned}</p>
+  </section>
+
+  <section>
+    <h2>{next.title}</h2>
+    <p>{next.text}</p>
+  </section>
+</Layout>

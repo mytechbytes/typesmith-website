@@ -1,4 +1,25 @@
 # TypeSmith website
 
-The introduction and download page for TypeSmith Studio. Plain HTML and CSS;
-open `index.html` to view it. Installers are published under Releases.
+The introduction and download page for TypeSmith Studio, built with Astro.
+
+```sh
+npm install
+npm run dev
+npm run build
+```
+
+## Content
+
+All text is in `src/data/`: `site.json`, `features.json`, `downloads.json` and
+`contact.json`.
+
+## Contact form
+
+The form is the Pratham Desk `<pratham-form>` component. Put the form's public
+key and the inquiry type's key in `src/data/contact.json`, and add the website's
+address to the form's allowed websites in Pratham Desk. Without a key the page
+says the form is being set up.
+
+## Cloudflare Pages
+
+Build command `npm run build`, output directory `dist`.
