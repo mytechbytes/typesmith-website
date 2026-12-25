@@ -2,26 +2,42 @@
 import Layout from '../layouts/Layout.astro';
 import contact from '../data/contact.json';
 const { endpoint, formKey, type } = contact.prathamDesk;
+const { fields } = contact;
 ---
-<Layout title={`${contact.title} · TypeSmith`} description={contact.text}>
+<Layout title="Contact · TypeSmith" description={contact.text}>
   <section class="contact">
     <h1>{contact.title}</h1>
     <p>{contact.text}</p>
-    {formKey ? (
-      <pratham-form form-key={formKey} type={type || undefined}>
-        {contact.fields.map((field) => (
-          <label>
-            {field.label}
-            {field.type === 'textarea'
-              ? <textarea name={field.name} rows="6" maxlength="2000" required={field.required}></textarea>
-              : <input name={field.name} type={field.type} required={field.required} />}
-          </label>
-        ))}
-        <button class="button" type="submit">{contact.button}</button>
-      </pratham-form>
-    ) : (
-      <article><p>{contact.unavailable}</p></article>
-    )}
+    {!formKey && <p class="notice">{contact.notReady}</p>}
+    <pratham-form form-key={formKey || undefined} type={type || undefined}>
+      <fieldset>
+        <legend>{contact.topicsLabel}</legend>
+        <div class="topics">
+          {contact.topics.map((topic) => (
+            <label class="topic">
+              <input type="radio" name="subtype" value={topic.value} checked={topic.value === 'feedback'} />
+              <strong>{topic.label}</strong>
+              <span>{topic.help}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="pair">
+        <label>{fields.name}<input name="name" type="text" autocomplete="name" maxlength="100" /></label>
+        <div>
+          <label>{fields.email}<input name="email" type="email" autocomplete="email" maxlength="160" required /></label>
+          <small>{fields.emailHelp}</small>
+        </div>
+      </div>
+      <div>
+        <label>{fields.message}<textarea name="message" rows="7" maxlength="2000" required></textarea></label>
+        <small>{fields.messageHelp}</small>
+      </div>
+      <p class="send">
+        <button class="button" type="submit" disabled={!formKey}>{contact.button}</button>
+        {contact.email && <span>Prefer e-mail? <a href={`mailto:${contact.email}`}>{contact.email}</a></span>}
+      </p>
+    </pratham-form>
   </section>
   {formKey && <script is:inline src={`${endpoint}/assets/js/embed.js`} async></script>}
 </Layout>

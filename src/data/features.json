@@ -1,6 +1,6 @@
 [
   {
-    "title": "Your file, not ours</h3><p>The .typ text is the document. Nothing printable lives only in the app.</p></article>\n      <article><h3>What you see prints</h3><p>The page on screen and the exported PDF come from the same layout.</p></article>\n      <article><h3>No Typst needed</h3><p>Everyday editing is done with buttons and panels. Handwritten code is kept.</p></article>\n    </section>\n\n    <section id=\"features\">\n      <h2>Features</h2>\n      <div class=\"grid\">\n        <article>\n          <h3>Writing",
+    "title": "Writing",
     "items": [
       "Design view that edits directly on the page",
       "Source view of the same .typ file",

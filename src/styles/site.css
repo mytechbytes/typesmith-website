@@ -11,9 +11,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: var(--surface); color: CanvasText; }
-header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 10px max(20px, calc(50% - 540px)); background: var(--panel); border-bottom: 1px solid var(--line); }
+header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px max(20px, calc(50% - 540px)); background: var(--panel); border-bottom: 1px solid var(--line); }
 header a { color: inherit; text-decoration: none; }
-nav { display: flex; gap: 20px; }
+nav { display: flex; gap: clamp(12px, 3vw, 20px); }
 nav a:hover { color: var(--accent); }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -35,9 +35,24 @@ footer { padding: 24px; text-align: center; border-top: 1px solid var(--line); b
 
 /* Contact form. The variables colour the reply window of Pratham Desk. */
 :root { --pd-accent: var(--accent); --pd-accent-text: var(--on-accent); --pd-modal-bg: var(--panel); --pd-modal-color: CanvasText; }
-.contact { max-width: 620px; margin: 0 auto; min-height: 60vh; }
-pratham-form { display: grid; gap: 14px; }
-pratham-form label { display: grid; gap: 4px; }
-pratham-form input, pratham-form textarea { font: inherit; color: inherit; width: 100%; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.contact { max-width: 660px; margin: 0 auto; }
+.notice { padding: 10px 14px; border: 1px solid var(--accent); border-radius: 6px; }
+pratham-form { display: grid; gap: 20px; }
+pratham-form label { display: grid; gap: 4px; font-weight: 500; }
+pratham-form input, pratham-form textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
 pratham-form [aria-invalid="true"] { border-color: #c0392b; }
-pratham-form button { justify-self: start; font: inherit; cursor: pointer; }
+pratham-form small { display: block; margin-top: 4px; font-size: 14px; opacity: 0.75; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+.topics, .pair { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+pratham-form .pair { align-items: start; }
+pratham-form .topic { position: relative; align-content: start; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.topic span { font-size: 14px; font-weight: 400; opacity: 0.75; line-height: 1.45; }
+pratham-form .topic input { position: absolute; opacity: 0; pointer-events: none; width: 1px; }
+.topic:hover, .topic:has(:checked) { border-color: var(--accent); }
+.topic:has(:checked) { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.topic:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; }
+pratham-form button { font: inherit; cursor: pointer; }
+pratham-form button:disabled { opacity: 0.5; cursor: default; }
+@media (max-width: 560px) { .topics, .pair { grid-template-columns: 1fr; } }

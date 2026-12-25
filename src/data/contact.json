@@ -1,31 +1,26 @@
 {
-  "title": "Contact us",
-  "text": "Questions, problems or ideas about TypeSmith? Send us a message.",
-  "unavailable": "The contact form is being set up. Please check back soon.",
+  "title": "How can we help?",
+  "text": "Want something changed or added? Have feedback? Something not working? Tell us here and we will read your message.",
+  "notReady": "Sending messages is not switched on yet. Please check back soon.",
   "button": "Send message",
+  "email": "",
   "prathamDesk": {
     "endpoint": "https://prathamdesk.mytechbytes.in",
     "formKey": "",
     "type": ""
   },
-  "fields": [
-    {
-      "name": "name",
-      "label": "Your name",
-      "type": "text",
-      "required": true
-    },
-    {
-      "name": "email",
-      "label": "Your email",
-      "type": "email",
-      "required": true
-    },
-    {
-      "name": "message",
-      "label": "Message",
-      "type": "textarea",
-      "required": true
-    }
-  ]
+  "topicsLabel": "What is it about?",
+  "topics": [
+    { "value": "change", "label": "Ask for a change", "help": "A new feature, a template or a language you need." },
+    { "value": "feedback", "label": "Give feedback", "help": "What works well, and what could be better." },
+    { "value": "problem", "label": "Report a problem", "help": "Something is broken, wrong or confusing." },
+    { "value": "other", "label": "Something else", "help": "Anything that does not fit the other kinds." }
+  ],
+  "fields": {
+    "name": "Your name (optional)",
+    "email": "Your e-mail",
+    "emailHelp": "We use it only to answer you.",
+    "message": "Your message",
+    "messageHelp": "The more you tell us, the better we can help. Please do not write passwords or card numbers."
+  }
 }
