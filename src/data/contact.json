@@ -6,21 +6,7 @@
   "email": "",
   "prathamDesk": {
     "endpoint": "https://prathamdesk.mytechbytes.in",
-    "formKey": "",
-    "type": ""
-  },
-  "topicsLabel": "What is it about?",
-  "topics": [
-    { "value": "change", "label": "Ask for a change", "help": "A new feature, a template or a language you need." },
-    { "value": "feedback", "label": "Give feedback", "help": "What works well, and what could be better." },
-    { "value": "problem", "label": "Report a problem", "help": "Something is broken, wrong or confusing." },
-    { "value": "other", "label": "Something else", "help": "Anything that does not fit the other kinds." }
-  ],
-  "fields": {
-    "name": "Your name (optional)",
-    "email": "Your e-mail",
-    "emailHelp": "We use it only to answer you.",
-    "message": "Your message",
-    "messageHelp": "The more you tell us, the better we can help. Please do not write passwords or card numbers."
+    "formKey": "pk_348gsi2-dvKrXPFs0NgTh-Ip",
+    "type": "contact_us"
   }
 }

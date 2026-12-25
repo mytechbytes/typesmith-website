@@ -34,8 +34,8 @@ ul { margin: 0; padding-left: 18px; }
 footer { padding: 24px; text-align: center; border-top: 1px solid var(--line); background: var(--canvas); font-size: 14px; }
 
 /* Contact form. The variables colour the reply window of Pratham Desk. */
-:root { --pd-accent: var(--accent); --pd-accent-text: var(--on-accent); --pd-modal-bg: var(--panel); --pd-modal-color: CanvasText; }
-.contact { max-width: 660px; margin: 0 auto; }
+:root { --pd-accent: var(--accent); --pd-accent-text: var(--on-accent); --pd-modal-bg: var(--panel); --pd-modal-color: CanvasText; --pd-modal-muted: CanvasText; }
+.contact { max-width: 1920px; margin: 0 auto; }
 .notice { padding: 10px 14px; border: 1px solid var(--accent); border-radius: 6px; }
 pratham-form { display: grid; gap: 20px; }
 pratham-form label { display: grid; gap: 4px; font-weight: 500; }
@@ -56,3 +56,6 @@ pratham-form .topic input { position: absolute; opacity: 0; pointer-events: none
 pratham-form button { font: inherit; cursor: pointer; }
 pratham-form button:disabled { opacity: 0.5; cursor: default; }
 @media (max-width: 560px) { .topics, .pair { grid-template-columns: 1fr; } }
+.topic-icon { width: 20px; height: 20px; color: var(--accent); margin-bottom: 4px; }
+.button-icon { width: 18px; height: 18px; vertical-align: -3px; }
+@media (min-width: 561px) { .topic:last-child:nth-child(odd) { grid-column: 1 / -1; } }
