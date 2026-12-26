@@ -1,12 +1,16 @@
 {
   "name": "TypeSmith",
-  "title": "TypeSmith Studio: design documents and reports with Typst",
-  "description": "A desktop document and report designer. Write like a word processor and keep a plain .typ file.",
+  "title": "TypeSmith: design reports with Typst, render them on your server",
+  "description": "A desktop document and report designer and a self-hosted report server, sharing one Typst engine.",
   "footer": "TypeSmith · Apache-2.0 licence · Built on Typst",
   "nav": [
     {
       "label": "Features",
       "href": "/#features"
+    },
+    {
+      "label": "Docs",
+      "href": "/docs"
     },
     {
       "label": "Download",
@@ -22,12 +26,10 @@
       "Write like a word processor.",
       "Design like a report tool."
     ],
-    "text": "TypeSmith Studio is a desktop designer for documents and reports. You edit on the page, and your work stays an ordinary Typst file.",
+    "text": "Design documents and reports on the page in TypeSmith Studio, then have TypeSmith Server render them from your data. Your work stays an ordinary Typst file.",
     "image": {
-      "src": "/studio.jpg",
-      "width": 1100,
-      "height": 820,
-      "alt": "TypeSmith Studio showing a sample GST invoice, with the ribbon above and the properties panel beside the page"
+      "src": "/screens/studio-design.jpg",
+      "alt": "TypeSmith Studio showing a report, with the ribbon above and tool bars at the sides"
     }
   },
   "highlights": [
@@ -44,8 +46,30 @@
       "text": "Everyday editing is done with buttons and panels. Handwritten code is kept."
     }
   ],
-  "next": {
-    "title": "Coming next",
-    "text": "TypeSmith Server: a self-hosted service that publishes templates from Studio and renders them on request, including reports filled from your database. Planned, not yet available."
-  }
+  "products": [
+    {
+      "title": "TypeSmith Studio",
+      "text": "The desktop designer. Write like in a word processor, bind data, check and export.",
+      "image": "/screens/studio-data.jpg",
+      "alt": "Studio with the Data panel open",
+      "href": "/docs/studio",
+      "link": "Studio guide"
+    },
+    {
+      "title": "TypeSmith Server",
+      "text": "Self-hosted. Renders published reports over HTTP, in batches and on schedules, with approval and users.",
+      "image": "/screens/admin-overview.png",
+      "alt": "The server's admin page",
+      "href": "/docs/server",
+      "link": "Server guide"
+    },
+    {
+      "title": "Server Manager",
+      "text": "A desktop app for administrators who look after one or more servers.",
+      "image": "/screens/manager.jpg",
+      "alt": "Server Manager showing its Approvals page",
+      "href": "/docs/server-manager",
+      "link": "Server Manager guide"
+    }
+  ]
 }

@@ -3,50 +3,70 @@ import Layout from '../layouts/Layout.astro';
 import site from '../data/site.json';
 import features from '../data/features.json';
 import downloads from '../data/downloads.json';
-const { hero, highlights, next } = site;
+const { hero, highlights, products } = site;
+const primary = 'rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500';
+const secondary = 'rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 shadow-xs inset-ring inset-ring-gray-300 hover:bg-gray-50 dark:bg-white/10 dark:text-white dark:inset-ring-white/5 dark:hover:bg-white/20';
+const card = 'rounded-lg bg-white p-6 shadow-sm outline-1 outline-gray-900/5 dark:bg-gray-800/50 dark:-outline-offset-1 dark:outline-white/10';
+const title = 'text-center text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl dark:text-white';
 ---
 <Layout>
-  <section class="hero">
-    <h1>{hero.title[0]}<br />{hero.title[1]}</h1>
-    <p>{hero.text}</p>
-    <p><a class="button" href="#download">Download</a> <a class="button secondary" href="#features">See the features</a></p>
-    <img class="shot" src={hero.image.src} width={hero.image.width} height={hero.image.height} alt={hero.image.alt} />
+  <section class="mx-auto max-w-5xl px-4 pt-20 pb-16 text-center sm:px-6">
+    <h1 class="text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-6xl dark:text-white">{hero.title[0]}<br />{hero.title[1]}</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg/8 text-pretty">{hero.text}</p>
+    <p class="mt-8 flex flex-wrap justify-center gap-4"><a class={primary} href="#download">Download</a> <a class={secondary} href="/docs/getting-started">Getting started</a></p>
+    <img class="mt-14 w-full rounded-xl shadow-2xl outline-1 outline-gray-900/10 dark:outline-white/10" src={hero.image.src} alt={hero.image.alt} />
   </section>
 
-  <section class="points">
-    {highlights.map((point) => <article><h3>{point.title}</h3><p>{point.text}</p></article>)}
+  <section class="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-3">
+    {highlights.map((point) => <article class={card}><h3 class="font-semibold text-gray-900 dark:text-white">{point.title}</h3><p class="mt-2 text-sm/6">{point.text}</p></article>)}
   </section>
 
-  <section id="features">
-    <h2>Features</h2>
-    <div class="grid">
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <h2 class={title}>How it works</h2>
+    <img class="mt-8 w-full" src="/illustrations/overview.svg" alt="Studio publishes to the server, which makes PDFs for readers" />
+    <img class="mt-4 w-full" src="/illustrations/approval.svg" alt="Publish, accept, in use, render" />
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <h2 class={title}>Three programs, one engine</h2>
+    <div class="mt-10 grid gap-8 lg:grid-cols-3">
+      {products.map((product) => (
+        <article class={`${card} flex flex-col`}>
+          <img class="aspect-[4/3] w-full rounded-md object-cover object-left-top outline-1 outline-gray-900/10" src={product.image} alt={product.alt} loading="lazy" />
+          <h3 class="mt-6 text-lg font-semibold text-gray-900 dark:text-white">{product.title}</h3>
+          <p class="mt-2 flex-1 text-sm/6">{product.text}</p>
+          <a class="mt-4 text-sm font-semibold text-indigo-600 dark:text-indigo-400" href={product.href}>{product.link} →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="features" class="mx-auto max-w-7xl scroll-mt-16 px-4 py-12 sm:px-6">
+    <h2 class={title}>Features</h2>
+    <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {features.map((group) => (
         <article>
-          <h3>{group.title}</h3>
-          <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+          <h3 class="border-b border-gray-200 pb-2 font-semibold text-gray-900 dark:border-white/10 dark:text-white"><a class="hover:text-indigo-600" href={group.href}>{group.title} →</a></h3>
+          <ul class="mt-3 space-y-1.5 text-sm/6">{group.items.map((item) => <li class="flex gap-2"><span aria-hidden="true" class="text-indigo-600 dark:text-indigo-400">✓</span>{item}</li>)}</ul>
         </article>
       ))}
     </div>
   </section>
 
-  <section id="download">
-    <h2>Download</h2>
-    <p>{downloads.status}</p>
-    <div class="grid">
+  <section id="download" class="mx-auto max-w-5xl scroll-mt-16 px-4 py-16 sm:px-6">
+    <h2 class={title}>Download</h2>
+    <p class="mt-4 text-center">{downloads.status}</p>
+    <img class="mx-auto mt-6 w-full max-w-3xl" src="/illustrations/platforms.svg" alt="macOS, Windows and Linux" />
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
       {downloads.platforms.map((platform) => (
-        <article>
-          <h3>{platform.name}</h3>
-          <p>{platform.kind}</p>
-          <p class="note">{platform.note}</p>
-          <a class:list={['button', { secondary: platform.preview }]} href={downloads.url}>Download for {platform.name}</a>
+        <article class={`${card} flex flex-col items-start`}>
+          <h3 class="font-semibold text-gray-900 dark:text-white">{platform.name}</h3>
+          <p class="mt-2 text-sm">{platform.kind}</p>
+          <p class="mb-4 flex-1 text-sm text-gray-500">{platform.note}</p>
+          <a class={platform.preview ? secondary : primary} href={downloads.url}>Download for {platform.name}</a>
         </article>
       ))}
     </div>
-    <p class="note">{downloads.unsigned}</p>
-  </section>
-
-  <section>
-    <h2>{next.title}</h2>
-    <p>{next.text}</p>
+    <p class="mt-6 text-center text-sm text-gray-500">{downloads.unsigned} <a class="font-medium text-indigo-600 underline dark:text-indigo-400" href="/docs/install">How to install</a></p>
   </section>
 </Layout>

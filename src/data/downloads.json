@@ -1,23 +1,23 @@
 {
-  "status": "Version 0.1.0 is being prepared. The links open the releases page, where installers will appear once published.",
+  "status": "Version 1.0.0. Studio, Server and Server Manager are on the releases page.",
   "url": "https://github.com/mytechbytes/typesmith-website/releases/latest",
   "platforms": [
     {
       "name": "macOS",
-      "kind": "Apple Silicon · .dmg",
-      "note": "Available first",
+      "kind": "Apple Silicon · .dmg and .tar.gz",
+      "note": "Used the most",
       "preview": false
     },
     {
       "name": "Windows",
-      "kind": "64-bit · .exe installer",
+      "kind": "64-bit · .exe and .zip",
       "note": "Preview, not yet tried",
       "preview": true
     },
     {
       "name": "Linux",
-      "kind": ".deb · .rpm · AppImage",
-      "note": "Preview, not yet tried",
+      "kind": ".deb · .rpm · AppImage · .tar.gz",
+      "note": "Preview, tried briefly",
       "preview": true
     }
   ],

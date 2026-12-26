@@ -1,13 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import contact from '../data/contact.json';
-const { endpoint, formKey, type } = contact.prathamDesk;
+const { endpoint, formKey } = contact.prathamDesk;
 ---
 <Layout title="Contact · TypeSmith" description={contact.text}>
-  <section class="contact">
-    <h1>{contact.title}</h1>
-    <p>{contact.text}</p>
-    {!formKey && <p class="notice">{contact.notReady}</p>}
+  <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white">{contact.title}</h1>
+    <p class="mt-4 mb-8">{contact.text}</p>
+    {!formKey && <p class="mb-6 rounded-md border border-indigo-600 px-4 py-2">{contact.notReady}</p>}
     <pratham-form form-key={formKey || undefined} type="contact_us" confirm button-label="Send message">
     </pratham-form>
   </section>

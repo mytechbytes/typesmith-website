@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Start here",
+    "pages": [
+      { "title": "Documentation", "href": "/docs" },
+      { "title": "Getting started", "href": "/docs/getting-started" },
+      { "title": "Install", "href": "/docs/install" }
+    ]
+  },
+  {
+    "title": "Studio (designer)",
+    "pages": [
+      { "title": "Overview", "href": "/docs/studio" },
+      { "title": "Writing and formatting", "href": "/docs/studio/writing" },
+      { "title": "Insert and page layout", "href": "/docs/studio/layout" },
+      { "title": "Tables", "href": "/docs/studio/tables" },
+      { "title": "Data and formulas", "href": "/docs/studio/data" },
+      { "title": "Database connections", "href": "/docs/studio/connections" },
+      { "title": "Charts, subreports, blocks", "href": "/docs/studio/charts" },
+      { "title": "Templates and packages", "href": "/docs/studio/templates" },
+      { "title": "References", "href": "/docs/studio/references" },
+      { "title": "Review and checking", "href": "/docs/studio/review" },
+      { "title": "Views and tools", "href": "/docs/studio/views" },
+      { "title": "Export, print and publish", "href": "/docs/studio/publish" }
+    ]
+  },
+  {
+    "title": "Server",
+    "pages": [
+      { "title": "Overview", "href": "/docs/server" },
+      { "title": "Templates and approval", "href": "/docs/server/templates" },
+      { "title": "Render with the API", "href": "/docs/server/api" },
+      { "title": "Reports from a database", "href": "/docs/server/reports" },
+      { "title": "Jobs and batches", "href": "/docs/server/jobs" },
+      { "title": "Schedules", "href": "/docs/server/schedules" },
+      { "title": "Email and webhooks", "href": "/docs/server/delivery" },
+      { "title": "Passwords and signing", "href": "/docs/server/security" }
+    ]
+  },
+  {
+    "title": "Running it",
+    "pages": [
+      { "title": "Administrator guide", "href": "/docs/administrator" },
+      { "title": "Server Manager app", "href": "/docs/server-manager" },
+      { "title": "Infrastructure guide", "href": "/docs/infrastructure" }
+    ]
+  }
+]

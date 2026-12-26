@@ -1,6 +1,6 @@
 # TypeSmith website
 
-The introduction and download page for TypeSmith Studio, built with Astro.
+The website of TypeSmith: introduction, downloads and guides, built with Astro and Tailwind CSS.
 
 ```sh
 npm install
@@ -10,8 +10,9 @@ npm run build
 
 ## Content
 
-All text is in `src/data/`: `site.json`, `features.json`, `downloads.json` and
-`contact.json`.
+The home and contact pages take their text from `src/data/`. The guides are
+Markdown files in `src/pages/docs/`, listed in `src/data/docs.json`. Screenshots
+are in `public/screens/` and illustrations in `public/illustrations/`.
 
 ## Contact form
 

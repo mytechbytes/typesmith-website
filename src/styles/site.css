@@ -1,39 +1,38 @@
-/* The colours of TypeSmith Studio, in both themes. */
-:root {
-  color-scheme: light dark;
-  --surface: light-dark(#f7f7f8, #222326);
-  --panel: light-dark(#fff, #2a2b2f);
-  --line: light-dark(#d8d8dc, #43444a);
-  --canvas: light-dark(#e6e6ea, #161719);
-  --accent: light-dark(#1a5fd0, #6ea8ff);
-  --on-accent: light-dark(#fff, #10131a);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: var(--surface); color: CanvasText; }
-header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px max(20px, calc(50% - 540px)); background: var(--panel); border-bottom: 1px solid var(--line); }
-header a { color: inherit; text-decoration: none; }
-nav { display: flex; gap: clamp(12px, 3vw, 20px); }
-nav a:hover { color: var(--accent); }
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-section { padding: 48px 0; scroll-margin-top: 60px; }
-h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin: 0 0 16px; }
-h2 { font-size: 28px; margin: 0 0 20px; }
-h3 { font-size: 17px; margin: 0 0 8px; color: var(--accent); }
-.hero { text-align: center; }
-.hero > p { max-width: 640px; margin: 0 auto 20px; }
-.shot { display: block; width: 100%; max-width: 900px; height: auto; margin: 32px auto 0; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 16px 48px #0003; }
-.button { display: inline-block; padding: 9px 20px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--on-accent); text-decoration: none; }
-.button.secondary { background: transparent; color: var(--accent); }
-.points, .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-article { padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
-article p { margin: 0 0 8px; }
-ul { margin: 0; padding-left: 18px; }
-.note { font-size: 14px; opacity: 0.75; }
-footer { padding: 24px; text-align: center; border-top: 1px solid var(--line); background: var(--canvas); font-size: 14px; }
+@import "tailwindcss";
 
-/* Contact form. The variables colour the reply window of Pratham Desk. */
-:root { --pd-accent: var(--accent); --pd-accent-text: var(--on-accent); --pd-modal-bg: var(--panel); --pd-modal-color: CanvasText; --pd-modal-muted: CanvasText; }
-.contact { max-width: 1920px; margin: 0 auto; }
-.notice { padding: 10px 14px; border: 1px solid var(--accent); border-radius: 6px; }
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-gray-700 antialiased dark:bg-gray-900 dark:text-gray-300; color-scheme: light dark; }
+
+/* The text of a guide, written in Markdown. */
+.prose { @apply text-base/7; }
+.prose h1 { @apply mb-4 text-3xl font-bold tracking-tight text-gray-900 dark:text-white; }
+.prose h2 { @apply mt-12 mb-3 scroll-mt-24 text-xl font-semibold text-gray-900 dark:text-white; }
+.prose h3 { @apply mt-8 mb-2 scroll-mt-24 font-semibold text-gray-900 dark:text-white; }
+.prose p, .prose ul, .prose ol, .prose pre, .prose table, .prose blockquote, .prose figure { @apply my-4; }
+.prose ul { @apply list-disc pl-6; }
+.prose ol { @apply list-decimal pl-6; }
+.prose li { @apply my-1; }
+.prose a { @apply font-medium text-indigo-600 underline underline-offset-2 dark:text-indigo-400; }
+.prose strong { @apply font-semibold text-gray-900 dark:text-white; }
+.prose code { @apply rounded bg-gray-100 px-1 py-0.5 text-[0.875em] text-gray-900 dark:bg-white/10 dark:text-gray-100; }
+.prose pre { @apply overflow-x-auto rounded-lg p-4 text-sm/6; }
+.prose pre code { @apply bg-transparent p-0 text-inherit; }
+.prose table { @apply block w-full overflow-x-auto text-sm/6; }
+.prose th { @apply border-b border-gray-300 py-2 pr-6 text-left font-semibold text-gray-900 dark:border-white/15 dark:text-white; }
+.prose td { @apply border-b border-gray-200 py-2 pr-6 align-top dark:border-white/10; }
+.prose blockquote { @apply rounded-lg border border-amber-300 bg-amber-50 px-4 py-1 text-sm/6 text-amber-900 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200; }
+.prose img { @apply w-full rounded-lg border border-gray-200 shadow-md dark:border-white/10; }
+
+/* Contact form: the variables colour the reply window of Pratham Desk. */
+:root {
+  --pd-accent: var(--color-indigo-600);
+  --pd-accent-text: white;
+  --pd-modal-bg: light-dark(white, var(--color-gray-800));
+  --pd-modal-color: CanvasText;
+  --pd-modal-muted: CanvasText;
+  color-scheme: light dark;
+}

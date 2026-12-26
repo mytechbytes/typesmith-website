@@ -9,7 +9,8 @@
       "Named styles you can create and change",
       "Find and replace with case, word and pattern options",
       "Undo, redo, several documents in tabs"
-    ]
+    ],
+    "href": "/docs/studio/writing"
   },
   {
     "title": "Insert and layout",
@@ -20,7 +21,8 @@
       "Badges, checkboxes, progress bars and ratings",
       "Headers, footers and page numbers",
       "Page setup, page breaks and section breaks"
-    ]
+    ],
+    "href": "/docs/studio/layout"
   },
   {
     "title": "Tables",
@@ -29,7 +31,8 @@
       "Rows and columns, sizing and borders",
       "Header and footer rows that repeat across pages",
       "Spreadsheet-style keys and copy and paste"
-    ]
+    ],
+    "href": "/docs/studio/tables"
   },
   {
     "title": "Data and reports",
@@ -40,9 +43,9 @@
       "Rupee and date formats",
       "Repeating rows, totals and grouping",
       "Show or hide by condition, watermarks",
-      "QR codes and Code 128 barcodes",
-      "Sample GST invoice"
-    ]
+      "QR codes and Code 128 barcodes"
+    ],
+    "href": "/docs/studio/data"
   },
   {
     "title": "Packages and templates",
@@ -51,7 +54,8 @@
       "Typst Universe packages, cached for offline use",
       "Settings forms for templates",
       "Custom code alongside visual editing"
-    ]
+    ],
+    "href": "/docs/studio/templates"
   },
   {
     "title": "References",
@@ -60,7 +64,8 @@
       "Footnotes and endnotes",
       "Captions, bookmarks and cross-references",
       "Citations and bibliography"
-    ]
+    ],
+    "href": "/docs/studio/references"
   },
   {
     "title": "Review",
@@ -71,7 +76,8 @@
       "Spelling, grammar and accessibility checks",
       "Word counts",
       "Viewing mode that cannot change the document"
-    ]
+    ],
+    "href": "/docs/studio/review"
   },
   {
     "title": "Views and tools",
@@ -82,7 +88,8 @@
       "Read aloud",
       "Search for any button or menu item",
       "Panels you can move, light and dark themes"
-    ]
+    ],
+    "href": "/docs/studio/views"
   },
   {
     "title": "Output",
@@ -91,6 +98,57 @@
       "PNG, JPEG and SVG pages, or one ZIP",
       "Chosen pages or all",
       "Print through your PDF viewer"
+    ],
+    "href": "/docs/studio/publish"
+  },
+  {
+    "title": "Database connections",
+    "href": "/docs/studio/connections",
+    "items": [
+      "JSON, CSV and REST sources",
+      "PostgreSQL, MySQL, SQL Server, SQLite, Oracle (beta), MongoDB",
+      "Parameters and queries",
+      "Passwords in the system keychain",
+      "A report as one file"
+    ]
+  },
+  {
+    "title": "Charts and reuse",
+    "href": "/docs/studio/charts",
+    "items": [
+      "Bar, line and pie charts",
+      "Subreports",
+      "Shared blocks such as letterheads"
+    ]
+  },
+  {
+    "title": "Publishing and approval",
+    "href": "/docs/server/templates",
+    "items": [
+      "Publish from Studio",
+      "Versions that never change, roll back",
+      "Approval before a report goes live",
+      "Users, roles and keys"
+    ]
+  },
+  {
+    "title": "Rendering",
+    "href": "/docs/server/api",
+    "items": [
+      "HTTP API and command line",
+      "Background jobs",
+      "Batches to a ZIP or one PDF",
+      "Schedules in your time zone"
+    ]
+  },
+  {
+    "title": "Delivery and security",
+    "href": "/docs/server/delivery",
+    "items": [
+      "Email and signed webhooks",
+      "PDF passwords",
+      "PDF signing with your certificate",
+      "Backup, S3 storage and metrics"
     ]
   }
 ]
