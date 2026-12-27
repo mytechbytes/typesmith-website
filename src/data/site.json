@@ -65,7 +65,7 @@
     },
     {
       "title": "Server Manager",
-      "text": "A desktop app for administrators who look after one or more servers.",
+      "text": "A desktop app for administrators: look after one or more servers, or run one on this computer.",
       "image": "/screens/manager.jpg",
       "alt": "Server Manager showing its Approvals page",
       "href": "/docs/server-manager",

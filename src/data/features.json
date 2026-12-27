@@ -138,7 +138,8 @@
       "HTTP API and command line",
       "Background jobs",
       "Batches to a ZIP or one PDF",
-      "Schedules in your time zone"
+      "Schedules in your time zone",
+      "Runs as a background service"
     ]
   },
   {

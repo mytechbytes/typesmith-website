@@ -23,19 +23,43 @@ description: "Sizing, services, Docker, HTTPS, storage and security."
 
 Measured with a release build for a one-page report with a 40-row table, on eight Apple Silicon processors in an Ubuntu container: about 700 renders a second one at a time and 2,370 a second eight at a time. A large merged batch needs memory, about 1.7 GB for 10,000 pages. Measure with your own reports.
 
-## Linux with systemd
+## Run as a service
 
-The Linux download includes `config.toml` and `typesmith-server.service`.
+The server installs itself to run in the background:
 
 ```sh
-sudo install -m 755 typesmith-server /usr/local/bin/
-sudo useradd --system --home /var/lib/typesmith --shell /usr/sbin/nologin typesmith
-sudo install -D -m 644 config.toml /etc/typesmith/config.toml
-sudo install -m 644 typesmith-server.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now typesmith-server
+sudo typesmith-server service install --admin asha    # the whole computer
+typesmith-server service install --user --admin asha  # while you are signed in
 ```
 
-Passwords and S3 keys go in `/etc/typesmith/environment`, readable by root only. The unit file has not yet been run on a real `systemd` machine.
+On Windows run these in a terminal opened as administrator, or add `--user`. Install asks for the admin's password. `--listen` sets the address, `127.0.0.1:8080` unless you give one. Settings that are already there are never written over.
+
+```sh
+typesmith-server service status       # add --user for your own service
+typesmith-server service stop
+typesmith-server service start
+typesmith-server service restart
+typesmith-server service uninstall    # keeps the settings and data
+```
+
+`stop`, `start`, `restart` and `uninstall` need `sudo` or an administrator terminal for the whole computer.
+
+The service runs its own copy of the program. To update it, run `install` again from the newer program.
+
+| | Whole computer | Signed-in user |
+| --- | --- | --- |
+| Linux | `systemd`, as the account `typesmith`; `/etc/typesmith` and `/var/lib/typesmith` | a user unit; `~/.local/share/typesmith-server` |
+| macOS | `launchd` daemon, as `_typesmith`; `/Library/Application Support/TypeSmith Server` | a launch agent; `~/Library/Application Support/TypeSmith Server` |
+| Windows | a service, as `LocalService`; `%ProgramData%\TypeSmith Server` | a task at sign-in; `%LOCALAPPDATA%\TypeSmith Server` |
+
+**What it prints:** on Linux, `journalctl -u typesmith-server` (add `--user` for your own service). On macOS it is in `Library/Logs/TypeSmith Server`, on Windows in `log` in the service's folder; those two files are not trimmed.
+
+- A Linux user's service stops when you sign out, unless `loginctl enable-linger` is on.
+- On Windows, stopping does not wait for renders in hand; jobs are queued again at the next start.
+
+The Linux download also includes `typesmith-server.service`, with the steps to install it by hand at its head. Passwords and S3 keys go in `/etc/typesmith/environment`, readable by root only.
+
+> **Tried so far:** on macOS, the service for the signed-in user. On Debian 12 with `systemd`, in a container, both kinds, including a reboot. The whole-computer service on macOS and the service on Windows have not been tried.
 
 ## Docker
 
@@ -50,10 +74,6 @@ docker exec -it typesmith typesmith-server user create admin --role admin
 ```
 
 Add `--build-arg LTO=thin` if the build runs out of memory.
-
-## macOS and Windows
-
-There is no installer for a service on these. Run `typesmith-server serve --config config.toml` in a terminal, or have `launchd` (macOS) or Task Scheduler (Windows, at startup) run that command. Neither has been tried.
 
 ## HTTPS
 

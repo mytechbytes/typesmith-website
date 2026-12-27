@@ -6,7 +6,7 @@ description: "Guides for TypeSmith Studio, TypeSmith Server and Server Manager."
 
 # TypeSmith documentation
 
-These guides are for version 1.0.0.
+These guides are for version 1.1.0.
 
 ![Studio designs a report, the server renders it, people receive the PDF.](/illustrations/overview.svg)
 

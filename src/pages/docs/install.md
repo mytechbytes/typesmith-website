@@ -51,8 +51,8 @@ The server is one program with nothing else to install. Unpack it and run it.
 **macOS**
 
 ```sh
-tar xzf typesmith-server-1.0.0-macos-aarch64.tar.gz
-cd typesmith-server-1.0.0-macos-aarch64
+tar xzf typesmith-server-1.1.0-macos-aarch64.tar.gz
+cd typesmith-server-1.1.0-macos-aarch64
 xattr -d com.apple.quarantine typesmith-server   # it is not signed
 ./typesmith-server serve
 ```
@@ -60,17 +60,34 @@ xattr -d com.apple.quarantine typesmith-server   # it is not signed
 **Linux** (glibc 2.35 or later, such as Ubuntu 22.04)
 
 ```sh
-tar xzf typesmith-server-1.0.0-linux-x86_64.tar.gz
-cd typesmith-server-1.0.0-linux-x86_64
+tar xzf typesmith-server-1.1.0-linux-x86_64.tar.gz
+cd typesmith-server-1.1.0-linux-x86_64
 ./typesmith-server serve
 ```
 
 **Windows** (PowerShell)
 
 ```powershell
-Expand-Archive typesmith-server-1.0.0-windows-x86_64.zip .
-cd typesmith-server-1.0.0-windows-x86_64
+Expand-Archive typesmith-server-1.1.0-windows-x86_64.zip .
+cd typesmith-server-1.1.0-windows-x86_64
 .\typesmith-server.exe serve
 ```
 
-It listens on `http://127.0.0.1:8080`, only for that computer. To run it as a service or in Docker, see the [Infrastructure guide](/docs/infrastructure).
+It listens on `http://127.0.0.1:8080`, only for that computer.
+
+## Run the server in the background
+
+The server can install itself as a service, so that it keeps running without a terminal. Unpack it as above, then run one of these from its folder:
+
+```sh
+sudo ./typesmith-server service install --admin asha    # the whole computer
+./typesmith-server service install --user --admin asha  # only while you are signed in
+```
+
+On Windows run `.\typesmith-server.exe service install` in a terminal opened as administrator, or add `--user`. Install asks for the admin's password. The service runs its own copy of the program, so you can delete the unpacked folder afterwards.
+
+[Server Manager](/docs/server-manager) can do the same without a terminal: it comes with the server inside.
+
+> **Tried so far:** on macOS, the service for the signed-in user; on Linux with `systemd`, both kinds. The whole-computer service on macOS and the service on Windows have not been tried.
+
+The other commands, and where each system keeps the settings and data, are in the [Infrastructure guide](/docs/infrastructure). Docker is described there too.

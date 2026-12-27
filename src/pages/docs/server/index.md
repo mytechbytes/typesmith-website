@@ -17,6 +17,7 @@ A console program that renders reports with the same engine as Studio, so the se
 - Keeps every published version of a report, with approval, roll back and history
 - Renders over HTTP or from the command line
 - Reads report data from your database
+- Runs in the background as a service
 - Runs background jobs, batches and schedules
 - Emails finished files and calls webhooks
 - Protects PDFs with a password and signs them
@@ -27,6 +28,8 @@ A console program that renders reports with the same engine as Studio, so the se
 typesmith-server user create admin --role admin
 typesmith-server serve
 ```
+
+To keep it running in the background, [install it as a service](/docs/install) instead.
 
 The admin page is at `http://127.0.0.1:8080/admin`. Everything the server keeps is in one **data folder**, `typesmith-data` unless you say otherwise. See [Install](/docs/install) for each system.
 

@@ -14,13 +14,13 @@ Admins are made only on the server's machine. The password is asked for, never t
 typesmith-server user create admin --role admin
 ```
 
-On Linux with the service, run commands as its user:
+`service install --admin <name>` makes the first admin for you. To run other commands against an [installed service](/docs/infrastructure), name its settings file with `--config`. On Linux, for the whole computer, also run them as its user:
 
 ```sh
 sudo -u typesmith typesmith-server user create admin --role admin --config /etc/typesmith/config.toml
 ```
 
-On Windows run `.\typesmith-server.exe` in PowerShell from the folder that holds the data, or name it with `--config`.
+Without a service, run commands from the folder that holds the data, or name it with `--config`. On Windows the program is `.\typesmith-server.exe`.
 
 ## Users and roles
 
@@ -58,7 +58,7 @@ Decide whether published versions wait to be accepted. It is on unless you turn 
 
 ## Watching it
 
-- Logs go to standard output: `journalctl -u typesmith-server` or `docker logs`.
+- Logs: `journalctl -u typesmith-server` on Linux, `docker logs` in Docker, and a log file for a service on [macOS or Windows](/docs/infrastructure).
 - `GET /metrics` with a publish key gives Prometheus text: renders, jobs, times and busy workers.
 - **Jobs** shows failures and whether deliveries were sent.
 
@@ -73,4 +73,4 @@ A backup can be taken while the server runs. It leaves out `config.toml`, finish
 
 ## Upgrading
 
-Take a backup, stop the server, replace the program and start it again.
+Take a backup first. For an installed service, run `service install` again from the new program, or use **Install version …** in [Server Manager](/docs/server-manager). Otherwise stop the server, replace the program and start it again.
